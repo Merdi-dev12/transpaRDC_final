@@ -1,0 +1,133 @@
+Crée un projet **minimal mais fonctionnel et professionnel** pour une **plateforme de gestion de chaîne d’approvisionnement** intégrant **Hedera Hashgraph**, avec les exigences suivantes :
+
+> 
+
+> ### 🎯 Objectif
+
+> Un prototype concours-ready qui démontre :
+
+> - Traçabilité via QR code
+
+> - Facturation par fournisseur
+
+> - Authentification sécurisée
+
+> - Interface utilisateur élégante et rapide
+
+> 
+
+> ### 🧱 Architecture
+
+> - **Frontend** : React + Vite + Tailwind CSS
+
+> - **Backend** : AdonisJS v6 (Node.js, ES Modules)
+
+> - **Base de données** : PostgreSQL
+
+> - **Smart contracts** : Solidity (fichier `.sol` inclus, pas déployé automatiquement)
+
+> - **Aucune simulation** : auth réelle (email + Google OAuth via `openid-client`)
+
+> 
+
+> ### 🖥️ UX/UI strictes
+
+> 1. **Page d’accueil (`/`)** :
+
+> - Design premium, épuré, moderne
+
+> - **Un seul bouton** : "Se connecter"
+
+> - **Footer uniquement** avec liens : Services, Fonctionnalités, Contact, Mentions légales
+
+> - **Pas de navbar**
+
+> 2. **Page de connexion (`/auth`)** :
+
+> - **Aucun navbar, aucun footer**
+
+> - Formulaire centré, élégant
+
+> - Options : email (avec validation mot de passe stricte), Google, Apple
+
+> - Exigence mot de passe : ≥8 caractères, maj, min, chiffre, caractère spécial
+
+> 3. **Page dashboard (`/dashboard`)** (après login) :
+
+> - Tableau de bord minimal avec :
+
+> - Bouton "Enregistrer un produit" → génère un ID unique + QR code dynamique (via `qrcode.js`)
+
+> - Liste des factures (mock ou réelle)
+
+> - Affichage du score de réputation
+
+> 
+
+> ### 🔐 Backend (AdonisJS v6)
+
+> - Utilise **PostgreSQL** (pas SQLite)
+
+> - Modèle `User` avec champs : `email`, `password` (hashé), `provider` (`email`/`google`/`apple`)
+
+> - Routes :
+
+> - `POST /api/register` → inscription email (validation mot de passe)
+
+> - `POST /api/login` → connexion email
+
+> - `GET /api/auth/google` → redirection OAuth Google
+
+> - `GET /api/auth/google/callback` → traitement callback
+
+> - **Pas de `node ace`** → tout manuel (AdonisJS v6)
+
+> - Utilise `bcryptjs` pour le hash, `openid-client` pour Google
+
+> 
+
+> ### 📦 Livrables
+
+> Structure du repo :
+
+> ```
+
+> .
+
+> ├── backend/ # AdonisJS v6 API
+
+> ├── frontend/ # React + Vite + Tailwind
+
+> ├── contracts/ # SupplyChain.sol (smart contract Solidity)
+
+> ├── .env.example # Variables d’environnement
+
+> ├── README.md # Instructions claires d’installation
+
+> └── package.json # Scripts : "dev:frontend", "dev:backend"
+
+> ```
+
+> 
+
+> ### 🚀 Dépôt GitHub
+
+> Le code doit être prêt à être poussé sur :
+
+> **https://github.com/Merdi-dev12/transpa-rdc.git**
+
+> 
+
+> Le `README.md` doit inclure :
+
+> - Prérequis (Node ≥18, PostgreSQL, compte Google Cloud, compte Hedera)
+
+> - Commandes d’installation frontend/backend
+
+> - Instructions pour configurer `.env`
+
+> - Commandes pour lancer le projet
+
+> 
+
+> **Ne génère pas seulement la base de données** — fournis **tout le code complet**, **fonctionnel**, **sans placeholder**, **sans "TODO"**, **sans simulation**. Mon idée est là et javais déjà commencé et j'ai fait une grande partie, complètes mon code selon cette idéé.
